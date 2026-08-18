@@ -54,18 +54,17 @@ st.set_page_config(
 _CSS = """
 <style>
     /* ---------- Global ---------- */
-    .stApp {
-        background: #F8FAFC;
-    }
+    /* NOTE: we never hard-code a page background here. Streamlit's own theme
+       controls it, so all text stays readable in both light and dark mode. */
     .block-container {
         padding-top: 1.5rem;
         padding-bottom: 3rem;
         max-width: 1400px;
     }
     /* ---------- Typography ---------- */
+    /* Headings inherit Streamlit's theme text color (readable in both modes). */
     h1, h2, h3, h4 {
         font-family: 'Segoe UI', -apple-system, sans-serif;
-        color: #1E293B;
     }
     /* ---------- Hero header ---------- */
     .hero-header {
@@ -100,15 +99,18 @@ _CSS = """
         letter-spacing: 0.5px;
     }
     /* ---------- Metric cards ---------- */
+    /* Theme-neutral translucent slate surface: subtle in light mode, subtle in
+       dark mode, never fights Streamlit's theme. */
     div[data-testid="stMetric"] {
-        background: white;
+        background: rgba(148, 163, 184, 0.08);
         border-radius: 12px;
         padding: 12px 16px;
-        border: 1px solid rgba(0,0,0,0.05);
+        border: 1px solid rgba(148, 163, 184, 0.20);
         box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
     div[data-testid="stMetric"] label {
-        color: #64748B;
+        color: inherit;
+        opacity: 0.72;
         font-size: 0.85rem;
     }
     div[data-testid="stMetric"] [data-testid="stMetricValue"] {
@@ -118,9 +120,9 @@ _CSS = """
     }
     /* ---------- Cards ---------- */
     .card {
-        background: white;
+        background: rgba(148, 163, 184, 0.08);
         border-radius: 12px;
-        border: 1px solid rgba(0,0,0,0.06);
+        border: 1px solid rgba(148, 163, 184, 0.18);
         padding: 1.25rem 1.5rem;
         margin-bottom: 1rem;
         box-shadow: 0 1px 3px rgba(0,0,0,0.04);
@@ -128,7 +130,7 @@ _CSS = """
     .card-title {
         font-size: 1.05rem;
         font-weight: 600;
-        color: #1E293B;
+        color: inherit;
         margin-bottom: 0.5rem;
         display: flex;
         align-items: center;
@@ -136,7 +138,7 @@ _CSS = """
     }
     /* ---------- Insight cards ---------- */
     .insight-box {
-        background: white;
+        background: rgba(148, 163, 184, 0.08);
         border-radius: 10px;
         border-left: 4px solid #4F46E5;
         padding: 12px 18px;
@@ -152,12 +154,12 @@ _CSS = """
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.6px;
-        color: #4F46E5;
+        color: #6366F1;
         margin-bottom: 2px;
     }
     .insight-msg {
         font-size: 0.95rem;
-        color: #334155;
+        color: inherit;
         line-height: 1.5;
     }
     /* ---------- Type badges ---------- */
@@ -168,7 +170,7 @@ _CSS = """
         font-size: 0.8rem;
         font-weight: 500;
         margin: 3px 4px 3px 0;
-        border: 1px solid rgba(0,0,0,0.08);
+        border: 1px solid rgba(148, 163, 184, 0.30);
     }
     /* ---------- Buttons ---------- */
     .stButton > button {
@@ -185,9 +187,9 @@ _CSS = """
     }
     /* ---------- Expanders ---------- */
     details[data-testid="stExpander"] {
-        background: white;
+        background: rgba(148, 163, 184, 0.06);
         border-radius: 10px;
-        border: 1px solid rgba(0,0,0,0.06);
+        border: 1px solid rgba(148, 163, 184, 0.18);
         box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
     /* ---------- Tabs ---------- */
@@ -196,10 +198,10 @@ _CSS = """
         background: transparent;
     }
     .stTabs [data-baseweb="tab"] {
-        background: white;
+        background: rgba(148, 163, 184, 0.08);
         border-radius: 8px 8px 0 0;
         padding: 8px 18px;
-        border: 1px solid rgba(0,0,0,0.06);
+        border: 1px solid rgba(148, 163, 184, 0.18);
         border-bottom: none;
     }
     .stTabs [aria-selected="true"] {
@@ -208,18 +210,17 @@ _CSS = """
     }
     /* ---------- File uploader ---------- */
     [data-testid="stFileUploader"] {
-        background: white;
+        background: rgba(148, 163, 184, 0.06);
         border-radius: 12px;
         padding: 1rem;
-        border: 2px dashed #CBD5E1;
+        border: 2px dashed rgba(148, 163, 184, 0.45);
     }
     [data-testid="stFileUploader"]:hover {
         border-color: #4F46E5;
     }
     /* ---------- Sidebar ---------- */
     section[data-testid="stSidebar"] {
-        background: white;
-        border-right: 1px solid rgba(0,0,0,0.06);
+        border-right: 1px solid rgba(148, 163, 184, 0.18);
     }
     section[data-testid="stSidebar"] .block-container {
         padding-top: 1.2rem;
@@ -228,7 +229,7 @@ _CSS = """
     [data-testid="stDataFrame"] {
         border-radius: 10px;
         overflow: hidden;
-        border: 1px solid rgba(0,0,0,0.06);
+        border: 1px solid rgba(148, 163, 184, 0.18);
     }
     /* ---------- Download button ---------- */
     .stDownloadButton > button {
@@ -248,14 +249,14 @@ _CSS = """
         height: 8px;
     }
     ::-webkit-scrollbar-track {
-        background: #F1F5F9;
+        background: rgba(148, 163, 184, 0.10);
     }
     ::-webkit-scrollbar-thumb {
-        background: #CBD5E1;
+        background: rgba(148, 163, 184, 0.35);
         border-radius: 4px;
     }
     ::-webkit-scrollbar-thumb:hover {
-        background: #94A3B8;
+        background: rgba(148, 163, 184, 0.55);
     }
     /* ---------- Progress ---------- */
     .stProgress > div > div > div {
@@ -349,7 +350,7 @@ def render_type_badges(types: Dict[str, List[str]]) -> None:
             f"""
             <div class="card" style="margin-bottom:8px">
                 <div class="card-title">{icon} {type_name}
-                    <span style="font-size:0.8rem;color:#64748B">({len(cols)})</span>
+                    <span style="font-size:0.8rem;opacity:0.7">({len(cols)})</span>
                 </div>
                 {badges}
             </div>
@@ -398,10 +399,10 @@ def render_sidebar() -> Optional[str]:
             f"""
             <div style="text-align:center;padding:0.5rem 0 1rem 0">
                 <div style="font-size:2.2rem">{config.APP_ICON}</div>
-                <div style="font-size:1.15rem;font-weight:700;color:#1E293B">
+                <div style="font-size:1.15rem;font-weight:700">
                     {config.APP_NAME}
                 </div>
-                <div style="font-size:0.78rem;color:#64748B">
+                <div style="font-size:0.78rem;opacity:0.7">
                     {config.APP_TAGLINE}
                 </div>
             </div>
@@ -430,7 +431,7 @@ def render_sidebar() -> Optional[str]:
                 "border-radius:10px;border:none;padding:0.55rem 1rem;"
                 "margin-bottom:4px;font-size:0.95rem;font-weight:500;"
             ) if active else (
-                "width:100%;text-align:left;background:transparent;color:#334155;"
+                "width:100%;text-align:left;background:transparent;"
                 "border-radius:10px;border:none;padding:0.55rem 1rem;"
                 "margin-bottom:4px;font-size:0.95rem;"
             )
@@ -443,10 +444,10 @@ def render_sidebar() -> Optional[str]:
         # About box
         st.markdown(
             f"""
-            <div style="background:#F8FAFC;border-radius:10px;padding:0.8rem 1rem;font-size:0.8rem;color:#64748B">
+            <div style="background:rgba(148,163,184,0.10);border-radius:10px;padding:0.8rem 1rem;font-size:0.8rem">
                 <strong>💡 Tip:</strong> Upload a CSV or Excel file to get
                 started.  Your data stays in the browser session.
-                <div style="margin-top:6px;font-size:0.72rem;color:#94A3B8">
+                <div style="margin-top:6px;font-size:0.72rem;opacity:0.6">
                     {config.APP_NAME} v{config.APP_VERSION}
                 </div>
             </div>
@@ -469,7 +470,7 @@ def render_upload_section() -> None:
         """
         <div class="card">
             <div class="card-title">📤 Upload Your Dataset</div>
-            <p style="color:#64748B;font-size:0.95rem">
+            <p style="opacity:0.75;font-size:0.95rem">
                 Supported formats: <strong>CSV</strong>, <strong>XLSX</strong>, <strong>XLS</strong>.
                 Upload a file to begin automatic analysis.
             </p>
@@ -526,7 +527,7 @@ def render_upload_section() -> None:
                 f"""
                 <div class="card" style="margin-top:1rem">
                     <div class="card-title">✅ File Loaded Successfully</div>
-                    <p style="color:#334155;font-size:0.95rem">
+                    <p style="font-size:0.95rem">
                         <strong>{len(df):,}</strong> rows × <strong>{len(df.columns)}</strong> columns ready for analysis.
                     </p>
                 </div>
@@ -613,7 +614,7 @@ def render_summary_section(df: pd.DataFrame, types: Dict[str, List[str]]) -> Non
                 f"""
                 <div class="card">
                     <div class="card-title">📏 Dimension</div>
-                    <p style="font-size:0.95rem;color:#334155">
+                    <p style="font-size:0.95rem">
                         <strong>{len(df):,}</strong> rows<br>
                         <strong>{len(df.columns)}</strong> columns
                     </p>
@@ -626,9 +627,9 @@ def render_summary_section(df: pd.DataFrame, types: Dict[str, List[str]]) -> Non
                 f"""
                 <div class="card">
                     <div class="card-title">💾 Memory Usage</div>
-                    <p style="font-size:0.95rem;color:#334155">
+                    <p style="font-size:0.95rem">
                         <strong>{config.format_bytes(utils.get_memory_usage(df))}</strong><br>
-                        <span style="color:#64748B">deep=True (includes object strings)</span>
+                        <span style="opacity:0.7">deep=True (includes object strings)</span>
                     </p>
                 </div>
                 """,
